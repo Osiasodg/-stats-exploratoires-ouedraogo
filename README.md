@@ -1,70 +1,51 @@
-<!--
-MODE D'EMPLOI DU MODÈLE : supprimez ce bloc quand votre README est rempli.
+# Analyse exploratoire des centrales électriques du monde
 
-1. Sur la page GitHub du modèle, cliquez sur « Use this template » puis « Create a new repository ».
-   Nom : stats-exploratoires-nom1-nom2 (vos deux noms de famille ; un seul si vous êtes seul).
-   Visibilité : Public. Une seule personne de l'équipe crée le dépôt.
-2. En équipe : Settings > Collaborators > Add people, et invitez votre binôme. Chacun fait des commits.
-3. Envoyez le lien du dépôt par le formulaire du cours, avec vos noms, votre jeu et vos questions.
-4. Récupérez le dépôt sur votre ordinateur (git clone, GitHub Desktop, ou « Code > Download ZIP »),
-   installez les bibliothèques (pip install -r requirements.txt) et ouvrez notebooks/analyse.ipynb.
-   Sur Google Colab : ouvrez le notebook depuis GitHub, puis exécutez dans une première cellule
-   !git clone <lien de votre dépôt> et %cd <nom du dépôt>/notebooks ; supprimez cette cellule à la fin.
-5. Un commit à la fin de chaque partie. Remplissez ce README à la fin du jour 2.
-   Les figures à montrer ici s'enregistrent dans figures/ avec sauver_figure(fig, "nom") dans le notebook.
--->
+Équipe : OUEDRAOGO Saïd Osias (travail seul) · Statistiques exploratoires · décembre 2026
 
-# Titre de votre projet
-
-**Équipe :** Prénom Nom, Prénom Nom · Statistiques exploratoires · *date*
-
-**Jeu de données :** *nom du jeu* ([fiche](catalogue/nom_du_jeu/FICHE.md))
+Jeu de données : centrales ([fiche](catalogue/centrales/FICHE.md))
 
 ## Question
 
-*En deux ou trois phrases : ce que vous avez voulu savoir, et vos questions de départ.*
+Je voulais savoir comment les centrales électriques du monde se distinguent entre elles. Mes questions de départ étaient les suivantes. La puissance des centrales est-elle différente selon le combustible utilisé ? Le combustible change-t-il selon la région du monde ? Les centrales récentes sont-elles plus puissantes que les anciennes ?
 
 ## Jeu de données
 
-*Une ou deux phrases : source, licence, ce que représente une ligne, combien de lignes vous avez gardées après la préparation.*
+Les données viennent de la Global Power Plant Database, publiée en 2021 par le World Resources Institute avec Google, l'institut KTH, Enipedia et le Global Energy Observatory, sous licence CC BY 4.0. Une ligne représente une centrale électrique. Le fichier compte 34 936 centrales, et j'en ai gardé 34 932 après la préparation (4 centrales sans région ont été retirées).
 
 ## Reproduire l'analyse
 
-```bash
-git clone https://github.com/<pseudo>/stats-exploratoires-nom1-nom2.git
-cd stats-exploratoires-nom1-nom2
+```
+git clone https://github.com/Osiasodg/-stats-exploratoires-ouedraogo.git
+cd -stats-exploratoires-ouedraogo
 pip install -r requirements.txt
 jupyter lab notebooks/analyse.ipynb
 ```
 
-Puis, dans Jupyter : *Noyau → Redémarrer et tout exécuter*.
+Puis, dans Jupyter : Noyau, Redémarrer et tout exécuter.
 
 ## Résultats clés
 
-*3 résultats, chacun avec son chiffre. Une figure, suivie d'une phrase de lecture.*
+1. La puissance dépend fortement du combustible. La puissance médiane est de 1 888 MW pour le nucléaire, de 600 MW pour le charbon et de 5,8 MW pour le solaire. Le test de Kruskal-Wallis donne H = 11 278 et une p-valeur inférieure à 0,001, avec une taille d'effet forte (epsilon² = 0,32).
+2. Le combustible change selon la région. Le charbon représente 17,9 % des centrales d'Asie, contre 2,5 à 5,2 % dans les autres régions. Le test du khi-deux donne χ² = 5 526 et une p-valeur inférieure à 0,001, avec un lien d'intensité moyenne (V de Cramér = 0,20).
+3. Les centrales récentes ne sont pas plus puissantes : le lien est même légèrement négatif (Spearman = -0,26). La part du solaire passe de 0,1 % à 38,0 % parmi les centrales mises en service après 2005, et ces centrales sont petites, ce qui explique en grande partie ce résultat.
 
-1. 
-2. 
-3. 
+![Puissance des centrales selon le combustible](figures/puissance_par_combustible.png)
 
-![Titre de la figure](figures/nom_de_la_figure.png)
-
-*Lecture de la figure.*
+Lecture de la figure : chaque boîte montre la puissance des centrales d'un combustible, en échelle logarithmique. Le nucléaire est nettement au-dessus des autres, alors que les déchets, le stockage et le solaire sont tout en bas.
 
 ## Limites
 
-- 
-- 
+La base date de 2021, donc les centrales récentes manquent, et la fiche ne dit pas comment les centrales ont été choisies. L'année de mise en service n'est connue que pour la moitié des centrales. L'Afrique et l'Océanie n'ont qu'environ 600 centrales chacune, mes résultats sur ces régions sont donc fragiles. Mes tests montrent des différences, pas des causes. Je compte des centrales et pas de l'électricité produite, et les centrales d'un même pays ne sont pas vraiment indépendantes.
 
 ## Répartition du travail
 
-*En équipe : qui a fait quoi (parties du notebook, README, relecture). Chacun doit pouvoir expliquer tout le notebook.*
+J'ai fait ce projet seule : toutes les parties du notebook, le README et la relecture.
 
 ## Usage de l'IA
 
-*Outils utilisés (ChatGPT, Claude, Copilot…), ce que vous leur avez demandé, pour quelle partie, et ce que vous avez gardé ou modifié. Si vous n'en avez pas utilisé, écrivez-le.*
+J'ai utilisé l'assistant Claude pour comprendre les notions du cours, m'aider à écrire le code des graphiques et des tests, et obtenir un premier brouillon de mes textes. J'ai ensuite relu, vérifié les chiffres avec mes résultats et reformulé ce que je voulais dire.
 
 ## Sources
 
-- Données : *la citation donnée en bas de la fiche du jeu*
-- Code repris d'un site ou d'un tutoriel : *lien, et partie du notebook concernée*
+- Données : Global Energy Observatory, Google, KTH Royal Institute of Technology in Stockholm, Enipedia, World Resources Institute. Global Power Plant Database, 2021. https://github.com/wri/global-power-plant-database. Licence CC BY 4.0.
+- Code : structure du notebook et exemples du modèle du cours.
